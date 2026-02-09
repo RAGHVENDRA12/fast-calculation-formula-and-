@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Volt SSC | Crack Exams Faster</title>
+    <meta name="description"
+        content="Master High-Speed Calculation Tricks for SSC CGL, CHSL, and Banking Exams. Learn the 'Volt Shortcut' method to solve problems in seconds. Free PDF downloads available.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar Drawer -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="drawer" id="drawer">
+        <div class="drawer-header">
+            <span>Calc Dojo 🥋</span>
+            <span style="cursor:pointer; font-size:1.2rem;" onclick="toggleDrawer()">✕</span>
+        </div>
+        <a href="index.html" class="drawer-link active">🏠 Home</a>
+        <a href="tricks.html" class="drawer-link">⚡ Tricks Vault</a>
+        <a href="calculation-tools/index.html" class="drawer-link">🧮 Calc Dojo</a>
+        <a href="calculation-tools/speed-drill.html" class="drawer-link" style="padding-left:2rem;">↳ Speed Drill</a>
+        <a href="calculation-tools/flashcards.html" class="drawer-link" style="padding-left:2rem;">↳ Flashcards</a>
+        <a href="calculation-tools/digit-sum.html" class="drawer-link" style="padding-left:2rem;">↳ Verification</a>
+        <a href="resources.html" class="drawer-link">📚 Resources</a>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+            <a href="index.html" style="text-decoration:none; display:flex; gap:0.5rem; align-items:center;">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">Exam Volt SSC</span>
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="tricks.html">Tricks</a></li>
+                <li><a href="calculation-tools/index.html" style="color:var(--accent-cyan); font-weight:bold;">Calc Dojo
+                        🥋</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="contact.html">Request Trick</a></li>
+            </ul>
+        </nav>
+        <a href="#signup" class="cta-button secondary">Get Free PDF</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero animate-slide-up">
+        <div class="hero-content">
+            <h1>Defy Limits.<br><span class="highlight">Crack SSC Faster.</span></h1>
+            <p class="subheadline">Welcome to <strong>Exam Volt SSC</strong>. The ultimate library of high-speed
+                calculation tricks and shortcuts.</p>
+            <div class="hero-buttons">
+                <a href="tricks.html" class="cta-button primary">Explore Tricks ⚡</a>
+                <a href="test.html" class="cta-button secondary">Start Mock Test</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="floating-icon">⚡</div>
+        </div>
+    </section>
+
+    <!-- Daily Challenge (Featured) -->
+    <section id="daily" class="daily-challenge">
+        <div class="section-header">
+            <h2>The Daily Defier</h2>
+            <p>Today's brain-bender. Solved in seconds.</p>
+        </div>
+        <div class="challenge-card">
+            <div class="challenge-problem">
+                <span class="badge">SSC CGL | Time & Work</span>
+                <h3>Problem:</h3>
+                <p>A can do work in 20 days, B in 30 days. How long will they take together?</p>
+            </div>
+
+            <div class="comparison">
+                <div class="method traditional">
+                    <h4>🔴 Ordinary Method (Slow)</h4>
+                    <pre>1/20 + 1/30 = (3+2)/60 = 5/60 = 1/12
+Day = 12 ... (Boring)</pre>
+                    <span class="time-tag">2 Mins</span>
+                </div>
+                <div class="method antigravity">
+                    <h4>🟢 Volt Shortcut ⚡ (Fast)</h4>
+                    <p class="trick-text">LCM(20, 30) = 60 Units.</p>
+                    <p class="trick-text">Speed: A=3, B=2. Total=5.</p>
+                    <p class="trick-text highlight-answer">Time = 60/5 = 12 Days.</p>
+                    <span class="time-tag fast">10 Secs 🚀</span>
+                </div>
+            </div>
+            <button class="cta-button primary small">See Full Method</button>
+        </div>
+    </section>
+
+    <!-- Tricks Grid -->
+    <section id="vault" class="tricks-vault">
+        <div class="section-header">
+            <h2>Latest Tricks ⚡</h2>
+            <p style="color:var(--text-muted);">Fresh from the Anti-Gravity Lab.</p>
+        </div>
+        <div class="grid-container" id="home-tricks-grid">
+            <!-- Dynamic Content -->
+        </div>
+        <div style="text-align:center; margin-top:2rem;">
+            <a href="tricks.html" class="cta-button secondary">View All Tricks &rarr;</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <h2>Why Exam Volt?</h2>
+            <p>Traditional education teaches you to walk. We teach you to fly.</p>
+            <p>Competitive exams are not about "knowing everything." They are about "solving in time." <br>Our
+                <strong>Volt Shortcuts</strong>
+                are designed to bypass the long, heavy calculations and get straight to the answer.
+            </p>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">5x</span>
+                    <span class="stat-label">Faster Speed</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">0%</span>
+                    <span class="stat-label">Rote Memorization</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Logical Tricks</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Exam Volt SSC. Power Up Your Prep.</p>
+            <div class="socials">
+                <a href="#">YouTube</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PDF Modal (Lead Gen) -->
+    <div id="pdf-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-header">
+                <h2>🚀 Get the "Exam Volt Formula Book"</h2>
+                <p>Download the top 50 Math & Physics tricks in one PDF.</p>
+            </div>
+            <div class="modal-body">
+                <form id="lead-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="cta-button primary">Download Now</button>
+                    <p class="small-text">Join 500+ students defying gravity.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

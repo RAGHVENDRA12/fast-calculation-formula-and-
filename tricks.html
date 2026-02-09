@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tricks Vault | Exam Volt SSC</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar Drawer -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="drawer" id="drawer">
+        <div class="drawer-header">
+            <span>Calc Dojo 🥋</span>
+            <span style="cursor:pointer; font-size:1.2rem;" onclick="toggleDrawer()">✕</span>
+        </div>
+        <a href="index.html" class="drawer-link">🏠 Home</a>
+        <a href="tricks.html" class="drawer-link active">⚡ Tricks Vault</a>
+        <a href="calculation-tools/index.html" class="drawer-link">🧮 Calc Dojo</a>
+        <a href="calculation-tools/speed-drill.html" class="drawer-link" style="padding-left:2rem;">↳ Speed Drill</a>
+        <a href="calculation-tools/flashcards.html" class="drawer-link" style="padding-left:2rem;">↳ Flashcards</a>
+        <a href="calculation-tools/digit-sum.html" class="drawer-link" style="padding-left:2rem;">↳ Verification</a>
+        <a href="resources.html" class="drawer-link">📚 Resources</a>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+            <a href="index.html" style="text-decoration:none; display:flex; gap:0.5rem; align-items:center;">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">Exam Volt SSC</span>
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="tricks.html" class="active">Tricks</a></li>
+                <li><a href="calculation-tools/index.html" style="color:var(--accent-cyan); font-weight:bold;">Calc Dojo
+                        🥋</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="contact.html">Request Trick</a></li>
+            </ul>
+        </nav>
+        <a href="#signup" class="cta-button secondary">Get Free PDF</a>
+    </header>
+
+    <!-- Vault Header -->
+    <section class="vault-header" style="padding: 6rem 5% 2rem; text-align: center;">
+        <h1>The Tricks Vault 🔓</h1>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 1rem auto;">
+            A secret library of <strong>High-Level Calculation Shortcuts</strong> for JEE, NEET, SSC, and Banking.
+        </p>
+    </section>
+
+    <!-- Search & Filter -->
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-input"
+            placeholder="Search by Exam (e.g., JEE) or Topic (e.g., Integration)...">
+    </div>
+
+    <div class="filters"
+        style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+        <button class="cta-button primary small" onclick="filterTricks('All')">All</button>
+        <button class="cta-button secondary small" onclick="filterTricks('Maths')">Maths</button>
+        <button class="cta-button secondary small" onclick="filterTricks('Physics')">Physics</button>
+        <button class="cta-button secondary small" onclick="filterTricks('Speed Math')">Speed Math</button>
+    </div>
+
+    <!-- Tricks Grid (Dynamic) -->
+    <section class="tricks-vault">
+        <div class="grid-container" id="tricks-grid">
+            <!-- Content will be loaded from tricks-data.js -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Exam Volt SSC. Power Up Your Prep.</p>
+        </div>
+    </footer>
+
+    <!-- PDF Modal -->
+    <div id="pdf-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-header">
+                <h2>🚀 Get the "Exam Volt Formula Book"</h2>
+                <p>Download the top 50 Math & Physics tricks in one PDF.</p>
+            </div>
+            <div class="modal-body">
+                <form id="lead-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="cta-button primary">Download Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="tricks-data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Inline script to render tricks page specific logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('tricks-grid');
+            const searchInput = document.getElementById('searchInput');
+
+            function renderTricks(filter = 'All', searchQuery = '') {
+                grid.innerHTML = '';
+
+                const filtered = tricksData.filter(trick => {
+                    const matchesCategory = filter === 'All' || trick.category === filter;
+                    const matchesSearch = trick.title.toLowerCase().includes(searchQuery) ||
+                        trick.exam.toLowerCase().includes(searchQuery) ||
+                        trick.problem.toLowerCase().includes(searchQuery);
+                    return matchesCategory && matchesSearch;
+                });
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-muted);">No tricks found. Try a different search.</p>';
+                    return;
+                }
+
+                filtered.forEach(trick => {
+                    const card = document.createElement('div');
+                    card.className = 'trick-card';
+                    card.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:start;">
+                            <span class="badge ${getBadgeClass(trick.category)}">${trick.category}</span>
+                            <span style="font-size:0.8rem; color:var(--text-muted);">${trick.exam}</span>
+                        </div>
+                        <h3 style="margin: 0.5rem 0; font-size: 1.25rem;">${trick.title}</h3>
+                        <p style="color: var(--accent-cyan); font-weight: 600; font-size: 0.9rem; margin-bottom: 1rem;">"${trick.tagline}"</p>
+                        
+                        <div style="background:rgba(255,255,255,0.05); padding:1rem; border-radius:8px; margin-bottom:1rem;">
+                            <p style="font-size:0.9rem; color:var(--text-muted);"><strong>Problem:</strong> ${trick.problem}</p>
+                        </div>
+
+                        <div class="trick-details" style="display:none; border-top:1px solid var(--glass-border); padding-top:1rem; margin-top:1rem;">
+                            <p style="color:var(--error-neon); font-size:0.85rem; margin-bottom:0.5rem;">❌ <strong>Ordinary Method:</strong> ${trick.traditional}</p>
+                            <p style="color:var(--success-neon); font-size:0.95rem;">✅ <strong>Volt Shortcut ⚡:</strong> ${trick.antigravity}</p>
+                            <p style="text-align:right; font-size:0.8rem; margin-top:0.5rem; font-weight:bold; color:var(--text-white);">⏱️ Saved: ${trick.timeSave}</p>
+                        </div>
+
+                        <button class="cta-button secondary small" style="width:100%; margin-top:0.5rem;" onclick="toggleTrick(this)">Show Trick 🚀</button>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+
+            // Helper for badge colors
+            function getBadgeClass(cat) {
+                if (cat.includes('Math')) return 'maths';
+                if (cat.includes('Physics')) return 'physics';
+                return 'chem';
+            }
+
+            // Global toggle function
+            window.toggleTrick = (btn) => {
+                const card = btn.closest('.trick-card');
+                const details = card.querySelector('.trick-details');
+                if (details.style.display === 'none') {
+                    details.style.display = 'block';
+                    btn.innerText = 'Hide Trick 🙈';
+                    btn.classList.replace('secondary', 'primary');
+                } else {
+                    details.style.display = 'none';
+                    btn.innerText = 'Show Trick 🚀';
+                    btn.classList.replace('primary', 'secondary');
+                }
+            };
+
+            // Expose filter function
+            window.filterTricks = (cat) => {
+                renderTricks(cat, searchInput.value.toLowerCase());
+            };
+
+            // Search Listener
+            searchInput.addEventListener('input', (e) => {
+                renderTricks('All', e.target.value.toLowerCase());
+            });
+
+            // Initial Render
+            renderTricks();
+        });
+    </script>
+</body>
+
+</html>

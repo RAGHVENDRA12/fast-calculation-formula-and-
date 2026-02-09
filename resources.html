@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Resources | Exam Volt SSC</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar Drawer -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="drawer" id="drawer">
+        <div class="drawer-header">
+            <span>Calc Dojo 🥋</span>
+            <span style="cursor:pointer; font-size:1.2rem;" onclick="toggleDrawer()">✕</span>
+        </div>
+        <a href="index.html" class="drawer-link">🏠 Home</a>
+        <a href="tricks.html" class="drawer-link">⚡ Tricks Vault</a>
+        <a href="calculation-tools/index.html" class="drawer-link">🧮 Calc Dojo</a>
+        <a href="calculation-tools/speed-drill.html" class="drawer-link" style="padding-left:2rem;">↳ Speed Drill</a>
+        <a href="calculation-tools/flashcards.html" class="drawer-link" style="padding-left:2rem;">↳ Flashcards</a>
+        <a href="calculation-tools/digit-sum.html" class="drawer-link" style="padding-left:2rem;">↳ Verification</a>
+        <a href="resources.html" class="drawer-link active">📚 Resources</a>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+            <a href="index.html" style="text-decoration:none; display:flex; gap:0.5rem; align-items:center;">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">Exam Volt SSC</span>
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="tricks.html">Tricks</a></li>
+                <li><a href="calculation-tools/index.html" style="color:var(--accent-cyan); font-weight:bold;">Calc Dojo
+                        🥋</a></li>
+                <li><a href="resources.html" class="active">Resources</a></li>
+                <li><a href="contact.html">Request Trick</a></li>
+            </ul>
+        </nav>
+        <a href="#signup" class="cta-button secondary">Get Free PDF</a>
+    </header>
+
+    <!-- Resources Header -->
+    <section class="vault-header" style="padding: 4rem 5%; text-align: center;">
+        <h1>Volt Library 📚</h1>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 1rem auto;">
+            Download comprehensive cheat sheets, formula lists, and practice sets.
+        </p>
+    </section>
+
+    <!-- Resources Grid -->
+    <section class="tricks-vault">
+        <div class="grid-container">
+
+            <!-- Resource 1 -->
+            <div class="trick-card" style="border-top: 3px solid var(--accent-cyan);">
+                <div class="card-icon">📘</div>
+                <h3>Formula Book Vol. 1</h3>
+                <span class="badge">Maths</span>
+                <p style="margin-top: 1rem; color: var(--text-gray); font-size: 0.9rem;">
+                    Top 50 Algebra & Trigonometry shortcuts.
+                </p>
+                <button class="cta-button primary small" style="margin-top: 1.5rem; width: 100%;"
+                    onclick="alert('Downloading PDF...')">Download PDF ⬇️</button>
+            </div>
+
+            <!-- Resource 2 -->
+            <div class="trick-card" style="border-top: 3px solid var(--primary-purple);">
+                <div class="card-icon">⚛️</div>
+                <h3>Physics Cheat Sheet</h3>
+                <span class="badge">Physics</span>
+                <p style="margin-top: 1rem; color: var(--text-gray); font-size: 0.9rem;">
+                    Dimensional Analysis & Mechanics tricks.
+                </p>
+                <button class="cta-button primary small" style="margin-top: 1.5rem; width: 100%;"
+                    onclick="alert('Downloading PDF...')">Download PDF ⬇️</button>
+            </div>
+
+            <!-- Resource 3 -->
+            <div class="trick-card" style="border-top: 3px solid var(--success-green);">
+                <div class="card-icon">⚡</div>
+                <h3>Speed Math Drills</h3>
+                <span class="badge">Practice</span>
+                <p style="margin-top: 1rem; color: var(--text-gray); font-size: 0.9rem;">
+                    100 Questions to improve calculation speed.
+                </p>
+                <button class="cta-button primary small" style="margin-top: 1.5rem; width: 100%;"
+                    onclick="alert('Downloading PDF...')">Download PDF ⬇️</button>
+            </div>
+
+        </div>
+    </section>
+
+    <div style="text-align: center; margin: 4rem 0;">
+        <p style="color: var(--text-gray); margin-bottom: 1rem;">Want more exclusive content?</p>
+        <a href="#signup" class="cta-button secondary">Join Premium Club</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Exam Volt SSC. Power Up Your Prep.</p>
+        </div>
+    </footer>
+
+    <!-- PDF Modal (Lead Gen) Reuse -->
+    <div id="pdf-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-header">
+                <h2>🚀 Get the "Exam Volt Formula Book"</h2>
+                <p>Download the top 50 Math & Physics tricks in one PDF.</p>
+            </div>
+            <div class="modal-body">
+                <form id="lead-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="cta-button primary">Download Now</button>
+                    <p class="small-text">Join 500+ students defying gravity.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
